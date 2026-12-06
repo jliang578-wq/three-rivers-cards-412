@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How sports card grading works and what the 1 to 10 scale means.">
+  <meta name="author" content="Jeffrey Liang">
+  <title>Grading | Three Rivers Cards 412</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header">
+    <div class="header-inner">
+      <a id="brand" href="index.html">
+        <img src="logo.svg" alt="Three Rivers Cards 412 logo">
+        <span>Three Rivers Cards 412</span>
+      </a>
+      <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="grading.html">Grading</a></li>
+        <li><a href="care.html">Card Care</a></li>
+        <li><a href="selling.html">Buying &amp; Selling</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <h1>Understanding Card Grading</h1>
+      <p>A grade tells buyers exactly what condition a card is in. Here is how the 1 to 10 scale works and what graders look for.</p>
+    </section>
+
+    <div class="container">
+      <section class="section split">
+        <div>
+          <span class="tag">The basics</span>
+          <h2>What is grading?</h2>
+          <p>When you send a card to a grading company, experts inspect it, give it a grade from 1 to 10 and seal it in a tamper-evident plastic case called a <strong>slab</strong>. The label shows the card, the grade and a certification number that buyers can look up online.</p>
+          <p>The best-known companies are <strong>PSA</strong>, <strong>Beckett (BGS)</strong>, <strong>SGC</strong> and <strong>CGC</strong>. Each uses a similar 10-point scale, and a high grade from a trusted company can multiply a card's value.</p>
+          <p>Grading costs money and takes time, so it usually makes sense only for cards that are valuable or that have special meaning to you.</p>
+        </div>
+        <figure class="photo-frame">
+          <img src="graded-slab.svg" alt="A sample graded card sealed in a plastic slab with a Gem Mint 10 label" width="220" height="360">
+          <figcaption>A graded card in its slab. Hover to see it in full color.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section">
+        <h2>The four things graders check</h2>
+        <div class="card-grid">
+          <div class="info-card">
+            <h3>Centering</h3>
+            <p>How evenly the borders line up on all four sides, front and back. Off-center cards lose points quickly.</p>
+          </div>
+          <div class="info-card">
+            <h3>Corners</h3>
+            <p>Sharp, pointed corners score highest. Any rounding, fraying or dings lower the grade.</p>
+          </div>
+          <div class="info-card">
+            <h3>Edges</h3>
+            <p>Clean edges without chipping, rough cuts or white spots on dark borders.</p>
+          </div>
+          <div class="info-card">
+            <h3>Surface</h3>
+            <p>No scratches, print lines, stains or creases. A single crease can drop a card to a low grade.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>The 10-point grading scale</h2>
+        <p>This table uses the grade names PSA puts on its labels. Other companies use similar scales.</p>
+        <div class="table-wrap">
+          <table id="grade-table" class="data-table">
+            <caption>PSA grading scale</caption>
+            <thead>
+              <tr>
+                <th scope="col">Grade</th>
+                <th scope="col">Name</th>
+                <th scope="col">What it means</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-grade="10"><td>10</td><td>Gem Mint</td><td>A virtually perfect card: four sharp corners, sharp focus and full original gloss.</td></tr>
+              <tr data-grade="9"><td>9</td><td>Mint</td><td>A superb card with only one very minor flaw.</td></tr>
+              <tr data-grade="8"><td>8</td><td>Near Mint-Mint</td><td>A super high-end card that looks mint at first glance, with very slight wear.</td></tr>
+              <tr data-grade="7"><td>7</td><td>Near Mint</td><td>Slight surface wear is visible on close inspection.</td></tr>
+              <tr data-grade="6"><td>6</td><td>Excellent-Mint</td><td>Visible surface wear or a printing defect, with slightly rounded corners.</td></tr>
+              <tr data-grade="5"><td>5</td><td>Excellent</td><td>Very minor rounding of the corners becomes evident.</td></tr>
+              <tr data-grade="4"><td>4</td><td>Very Good-Excellent</td><td>Slightly rounded corners and noticeable surface wear.</td></tr>
+              <tr data-grade="3"><td>3</td><td>Very Good</td><td>Some rounding of the corners and a possible light crease.</td></tr>
+              <tr data-grade="2"><td>2</td><td>Good</td><td>Accelerated rounding of the corners and several creases.</td></tr>
+              <tr data-grade="1"><td>1</td><td>Poor</td><td>Heavy wear, major creases or missing pieces, but the card is still identifiable.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Try it: estimate a grade</h2>
+        <div class="tool-box">
+          <p>Look closely at one of your cards, rate each area and click the button. The matching row in the table above will light up.</p>
+          <div class="row g-3">
+            <div class="col-md-3 col-6">
+              <label for="centering" class="form-label">Centering</label>
+              <select id="centering" class="form-select">
+                <option value="10">Perfectly even</option>
+                <option value="9">Barely off</option>
+                <option value="7" selected>Slightly off</option>
+                <option value="5">Clearly off</option>
+                <option value="3">Badly off</option>
+              </select>
+            </div>
+            <div class="col-md-3 col-6">
+              <label for="corners" class="form-label">Corners</label>
+              <select id="corners" class="form-select">
+                <option value="10">Razor sharp</option>
+                <option value="9" selected>Sharp</option>
+                <option value="7">Light wear</option>
+                <option value="5">Slightly rounded</option>
+                <option value="2">Rounded or bent</option>
+              </select>
+            </div>
+            <div class="col-md-3 col-6">
+              <label for="edges" class="form-label">Edges</label>
+              <select id="edges" class="form-select">
+                <option value="10">Perfect</option>
+                <option value="9" selected>Very clean</option>
+                <option value="7">Light chipping</option>
+                <option value="5">Noticeable chipping</option>
+                <option value="2">Heavy wear</option>
+              </select>
+            </div>
+            <div class="col-md-3 col-6">
+              <label for="surface" class="form-label">Surface</label>
+              <select id="surface" class="form-select">
+                <option value="10">Flawless</option>
+                <option value="9" selected>One tiny flaw</option>
+                <option value="7">Light scratches</option>
+                <option value="4">Visible wear</option>
+                <option value="2">Crease</option>
+              </select>
+            </div>
+          </div>
+          <p class="mt-3 mb-0"><button id="estimate-btn" type="button" class="btn-gold">Estimate my grade</button></p>
+          <div id="estimate-result" class="tool-result" hidden></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <button id="back-to-top" type="button" aria-label="Back to top">&#8593;</button>
+
+  <footer id="site-footer">
+    <span>&copy; <span id="year">2026</span> Jeffrey Liang &middot; Three Rivers Cards 412</span>
+    <span class="footer-links"><a href="index.html">Home</a> &middot; <a href="contact.html">Contact</a></span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

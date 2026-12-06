@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350" width="250" height="350">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2b2b"/>
+      <stop offset="1" stop-color="#5a4410"/>
+    </linearGradient>
+  </defs>
+  <rect width="250" height="350" fill="url(#sky)"/>
+  <circle cx="190" cy="70" r="40" fill="#FFB81C" opacity="0.25"/>
+  <!-- generic player silhouette -->
+  <g fill="#111111">
+    <circle cx="120" cy="105" r="22"/>
+    <path d="M92 135 Q120 122 148 135 L160 215 L140 215 L136 290 L118 290 L116 230 L110 290 L92 290 L96 215 L80 215 Z"/>
+    <rect x="148" y="98" width="8" height="92" rx="3" transform="rotate(35 152 144)"/>
+  </g>
+  <rect x="0" y="0" width="250" height="350" fill="none" stroke="#FFB81C" stroke-width="10"/>
+  <rect x="16" y="16" width="70" height="26" rx="4" fill="#FFB81C"/>
+  <text x="51" y="34" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">ROOKIE</text>
+  <rect x="0" y="292" width="250" height="58" fill="#111111"/>
+  <text x="125" y="318" font-family="Georgia, serif" font-size="19" font-weight="bold" fill="#FFB81C" text-anchor="middle">SAMPLE PLAYER</text>
+  <text x="125" y="338" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">SAMPLE TEAM &#183; OUTFIELD</text>
+</svg>

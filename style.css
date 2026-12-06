@@ -1,0 +1,730 @@
+/* ==========================================================
+   Three Rivers Cards 412 - shared stylesheet
+   IST 250 Individual Assignment 4 - Jeffrey Liang
+   ========================================================== */
+
+/* ---------- Styles applied to the entire page ---------- */
+:root {
+  --black: #111111;
+  --charcoal: #1f1f1f;
+  --gold: #FFB81C;
+  --gold-dark: #d99a0b;
+  --cream: #faf7f0;
+  --gray: #5b5b5b;
+  --line: #e3ddd0;
+  --footer-height: 52px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--charcoal);
+  background-color: var(--cream);
+  /* leave room so the fixed footer never covers content */
+  padding-bottom: calc(var(--footer-height) + 24px);
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+  color: var(--black);
+}
+
+h2 {
+  font-size: 1.9rem;
+  margin-top: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Pseudo-classes on links ---------- */
+a:link {
+  color: #8a5a00;
+}
+
+a:visited {
+  color: #6b4a12;
+}
+
+a:hover {
+  color: var(--black);
+  background-color: var(--gold);
+}
+
+a:active {
+  color: var(--gold);
+  background-color: var(--black);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Header and navigation (styled by ID) ---------- */
+#site-header {
+  background-color: var(--black);
+  border-bottom: 5px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+#site-header .header-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;               /* Flexbox layout */
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: bold;
+}
+
+#brand:hover {
+  background-color: transparent;
+  color: var(--gold);
+}
+
+#brand img {
+  width: 42px;
+  height: 42px;
+  transition: transform 0.4s ease;
+}
+
+#brand:hover img {
+  transform: rotate(-12deg) scale(1.1);   /* transform */
+}
+
+#main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+}
+
+#main-nav a {
+  display: block;
+  padding: 8px 14px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#main-nav a:hover {
+  background-color: var(--gold);
+  color: var(--black);
+}
+
+#main-nav a.active {
+  color: var(--black);
+  background-color: var(--gold);
+}
+
+#menu-toggle {
+  display: none;
+  background: none;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ---------- Page banner ---------- */
+.page-banner {
+  background: linear-gradient(135deg, #111111 0%, #2b2b2b 60%, #3a2c08 100%);
+  color: #ffffff;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.page-banner h1 {
+  color: var(--gold);
+  font-size: 2.6rem;
+  margin: 0 0 10px 0;
+}
+
+.page-banner p {
+  margin: 0 auto;
+  max-width: 700px;
+  color: #eeeeee;
+  font-size: 1.15rem;
+}
+
+/* ---------- Layout helpers (styled by class) ---------- */
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 36px 20px;
+}
+
+.section {
+  margin-bottom: 44px;
+}
+
+.highlight {
+  background-color: #fff1c9;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--gray);
+}
+
+.tag {
+  display: inline-block;
+  background-color: var(--black);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* Two-column split with CSS Grid */
+.split {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+/* Card grid with CSS Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.info-card {
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--gold);
+  border-radius: 8px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-6px);                       /* transform */
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+.info-card h3 {
+  margin-top: 0;
+}
+
+/* Images with filters */
+.photo-frame {
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.photo-frame img {
+  filter: grayscale(35%) contrast(105%);            /* filter */
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.photo-frame img:hover {
+  filter: grayscale(0%) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.3));
+  transform: rotate(-3deg) scale(1.04);
+}
+
+.photo-frame figcaption {
+  font-size: 0.9rem;
+  color: var(--gray);
+  margin-top: 8px;
+}
+
+/* Numbered steps */
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+}
+
+.steps li {
+  position: relative;
+  padding: 12px 14px 12px 62px;
+  margin-bottom: 12px;
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;                                 /* positioning */
+  left: 14px;
+  top: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--black);
+  color: var(--gold);
+  font-weight: 700;
+  text-align: center;
+  line-height: 34px;
+}
+
+.check-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.check-list li {
+  padding-left: 30px;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.check-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: 4px;
+  color: var(--gold-dark);
+  font-weight: 700;
+}
+
+/* ---------- Flip card (JavaScript + 3D transform) ---------- */
+.flip-wrap {
+  perspective: 1000px;
+  width: 250px;
+  height: 350px;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped {
+  transform: rotateY(180deg);                        /* transform */
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  border: 8px solid var(--gold);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.flip-front {
+  background-color: var(--black);
+}
+
+.flip-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background-color: #fffaf0;
+  padding: 16px;
+  font-size: 0.85rem;
+}
+
+.flip-back h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+}
+
+.flip-back ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.flip-hint {
+  text-align: center;
+  color: var(--gray);
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  font-size: 0.98rem;
+}
+
+.data-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 8px;
+  color: var(--black);
+}
+
+.data-table th {
+  background-color: var(--black);
+  color: var(--gold);
+  text-align: left;
+  padding: 10px 12px;
+}
+
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: #fbf6e9;
+}
+
+.data-table tbody tr:hover {
+  background-color: #ffe9b0;
+}
+
+.data-table tr.selected {
+  background-color: var(--gold) !important;
+  font-weight: 700;
+}
+
+/* ---------- Interactive tools ---------- */
+.tool-box {
+  background-color: #ffffff;
+  border: 2px solid var(--black);
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 6px 6px 0 var(--gold);
+}
+
+.tool-box label {
+  font-weight: 600;
+}
+
+.tool-result {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-left: 6px solid var(--gold);
+  background-color: #fff6dc;
+  border-radius: 4px;
+  font-size: 1.05rem;
+}
+
+.btn-gold,
+.btn-gold:link,
+.btn-gold:visited {
+  display: inline-block;
+  background-color: var(--gold);
+  color: var(--black);
+  border: 2px solid var(--black);
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.btn-gold:hover {
+  background-color: var(--black);
+  color: var(--gold);
+  transform: scale(1.05);
+}
+
+.btn-gold:active {
+  transform: scale(0.97);
+}
+
+/* Accordion (FAQ) */
+.faq-item {
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 14px 18px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--black);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-question:hover {
+  background-color: #fff1c9;
+}
+
+.faq-question .arrow {
+  transition: transform 0.3s ease;
+}
+
+.faq-item.open .arrow {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 18px 14px 18px;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+/* ---------- Contact page ---------- */
+#contact-area {
+  position: relative;                                 /* positioning */
+}
+
+#contact-form-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 2px solid var(--black);
+  border-radius: 12px;
+  padding: 34px 28px 28px 28px;
+  box-shadow: 8px 8px 0 var(--gold);
+}
+
+#form-badge {
+  position: absolute;                                 /* positioning */
+  top: -18px;
+  left: 24px;
+  background-color: var(--gold);
+  color: var(--black);
+  font-weight: 700;
+  padding: 4px 14px;
+  border: 2px solid var(--black);
+  border-radius: 20px;
+  transform: rotate(-3deg);
+}
+
+#char-count {
+  position: absolute;                                 /* positioning */
+  right: 12px;
+  bottom: 8px;
+  font-size: 0.8rem;
+  color: var(--gray);
+}
+
+.message-wrap {
+  position: relative;
+}
+
+#form-message {
+  display: none;
+}
+
+#form-message.show {
+  display: block;
+  animation: pop-in 0.4s ease;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Back-to-top button ---------- */
+#back-to-top {
+  position: fixed;                                    /* positioning */
+  right: 18px;
+  bottom: calc(var(--footer-height) + 14px);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--black);
+  background-color: var(--gold);
+  color: var(--black);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 60;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#back-to-top:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- Fixed footer on every page ---------- */
+#site-footer {
+  position: fixed;                                    /* fixed positioning */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--footer-height);
+  background-color: var(--black);
+  border-top: 4px solid var(--gold);
+  color: #dddddd;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 16px;
+  z-index: 40;
+}
+
+#site-footer a:link,
+#site-footer a:visited {
+  color: var(--gold);
+}
+
+#site-footer a:hover {
+  color: var(--black);
+}
+
+/* ==========================================================
+   Responsive design with @media
+   ========================================================== */
+
+/* Laptops and small desktops */
+@media (max-width: 1100px) {
+  .container {
+    padding: 32px 24px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .page-banner h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  #menu-toggle {
+    display: block;
+  }
+
+  #brand {
+    font-size: 1.05rem;
+  }
+
+  #brand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  #main-nav {
+    display: none;
+    position: absolute;                               /* positioning */
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--black);
+    border-bottom: 4px solid var(--gold);
+  }
+
+  #main-nav.open {
+    display: block;
+  }
+
+  #main-nav ul {
+    flex-direction: column;
+    padding: 8px 12px 14px 12px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-banner {
+    padding: 34px 16px;
+  }
+
+  .page-banner h1 {
+    font-size: 1.8rem;
+  }
+
+  #site-footer {
+    flex-direction: column;
+    gap: 0;
+    font-size: 0.78rem;
+  }
+
+  #site-footer .footer-links {
+    display: none;
+  }
+
+  .flip-wrap {
+    width: 220px;
+    height: 308px;
+  }
+}
