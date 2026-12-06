@@ -103,6 +103,7 @@ button:focus-visible {
   font-family: Georgia, serif;
   font-size: 1.35rem;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 #brand:hover {
@@ -130,6 +131,7 @@ button:focus-visible {
 
 #main-nav a {
   display: block;
+  white-space: nowrap;
   padding: 8px 14px;
   color: #ffffff;
   text-decoration: none;
@@ -650,36 +652,8 @@ button:focus-visible {
 
 /* Tablets */
 @media (max-width: 900px) {
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .split {
-    grid-template-columns: 1fr;
-  }
-
-  .page-banner h1 {
-    font-size: 2.2rem;
-  }
-}
-
-/* Smartphones */
-@media (max-width: 640px) {
-  body {
-    font-size: 16px;
-  }
-
   #menu-toggle {
     display: block;
-  }
-
-  #brand {
-    font-size: 1.05rem;
-  }
-
-  #brand img {
-    width: 34px;
-    height: 34px;
   }
 
   #main-nav {
@@ -699,6 +673,34 @@ button:focus-visible {
   #main-nav ul {
     flex-direction: column;
     padding: 8px 12px 14px 12px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .page-banner h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  #brand {
+    font-size: 1.05rem;
+  }
+
+  #brand img {
+    width: 34px;
+    height: 34px;
   }
 
   .card-grid {
